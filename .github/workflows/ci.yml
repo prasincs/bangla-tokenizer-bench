@@ -1,0 +1,47 @@
+name: Bangla Tokenizer Bench & bijoy-rs CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Rust bijoy-rs + Registry Tests + Smoke Run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Build & test pure-Rust bijoy-rs (25/25 official vectors + 208k perf)
+        run: cargo test --release && cargo build --release
+
+      - name: Run Python unit tests & README/leaderboard sync check
+        run: |
+          uv run \
+            --with "pytest>=8,<9" \
+            --with "transformers>=4.48,<6" \
+            --with "sentencepiece>=0.2,<0.3" \
+            --with "tiktoken>=0.8,<1" \
+            --with "datasets>=3.0,<5" \
+            --with "protobuf>=5.0,<7" \
+            --with "huggingface-hub>=0.28,<2" \
+            --with "matplotlib>=3.9,<4" \
+            pytest -q tests/test_metrics.py
+
+      - name: Smoke-test bench.py end-to-end into /tmp/smoke
+        run: |
+          uv run \
+            --with "transformers>=4.48,<6" \
+            --with "sentencepiece>=0.2,<0.3" \
+            --with "tiktoken>=0.8,<1" \
+            --with "datasets>=3.0,<5" \
+            --with "protobuf>=5.0,<7" \
+            --with "huggingface-hub>=0.28,<2" \
+            --with "matplotlib>=3.9,<4" \
+            python bench.py --offline --only openai-o200k --trials 5 --no-charts --out-dir /tmp/smoke
+          test -s /tmp/smoke/leaderboard.json && test -s /tmp/smoke/LEADERBOARD.md

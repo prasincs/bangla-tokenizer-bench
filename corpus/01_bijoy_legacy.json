@@ -1,0 +1,29 @@
+{
+  "description": "Official Bijoy/SutonnyMJ -> Unicode test vectors (MIT-attributed to JehadurRE/Bijoy2Unicode), covering classics, reph+conjunct clusters, Í alternates, i+æ, ÿ, and conjunct-heavy words.",
+  "samples": [
+    {"id": "classic_01", "raw": "Avgvi †mvbvi evsjv", "expected_unicode": "আমার সোনার বাংলা", "category": "classic"},
+    {"id": "classic_02", "raw": "evsjv", "expected_unicode": "বাংলা", "category": "classic"},
+    {"id": "reph_03", "raw": "(†iKW©)", "expected_unicode": "(রেকর্ড)", "category": "reph"},
+    {"id": "reph_04", "raw": "Kg©KZ©vi", "expected_unicode": "কর্মকর্তার", "category": "reph"},
+    {"id": "reph_conj_05", "raw": "ch©šÍ", "expected_unicode": "পর্যন্ত", "category": "reph_conjunct"},
+    {"id": "reph_conj_06", "raw": "wbw`©ó", "expected_unicode": "নির্দিষ্ট", "category": "reph_conjunct"},
+    {"id": "reph_conj_07", "raw": "Kvh©µg", "expected_unicode": "কার্যক্রম", "category": "reph_conjunct"},
+    {"id": "reph_conj_08", "raw": "me©¯Í‡i", "expected_unicode": "সর্বস্তরে", "category": "reph_conjunct"},
+    {"id": "reph_conj_09", "raw": "D×©Zb", "expected_unicode": "উর্দ্ধতন", "category": "reph_conjunct"},
+    {"id": "reph_conj_10", "raw": "KvwË©K", "expected_unicode": "কার্ত্তিক", "category": "reph_conjunct"},
+    {"id": "reph_conj_11", "raw": "Av`ª©", "expected_unicode": "আর্দ্র", "category": "reph_conjunct"},
+    {"id": "reph_conj_12", "raw": "K¤§©Pvix", "expected_unicode": "কর্ম্মচারী", "category": "reph_conjunct"},
+    {"id": "raphala_yaphala_13", "raw": "Uª¨vK", "expected_unicode": "ট্র্যাক", "category": "conjunct"},
+    {"id": "raphala_yaphala_14", "raw": "÷ª¨v‡UwR", "expected_unicode": "স্ট্র্যাটেজি", "category": "conjunct"},
+    {"id": "alt_i_15", "raw": "we¯ÍvwiZ", "expected_unicode": "বিস্তারিত", "category": "alternate"},
+    {"id": "alt_i_16", "raw": "msµvšÍ", "expected_unicode": "সংক্রান্ত", "category": "alternate"},
+    {"id": "alt_i_17", "raw": "msµvšÍ Z_¨mg~nt", "expected_unicode": "সংক্রান্ত তথ্যসমূহঃ", "category": "alternate"},
+    {"id": "ru_18", "raw": "†gvt b~iæj", "expected_unicode": "মোঃ নূরুল", "category": "ru"},
+    {"id": "ru_19", "raw": "iæcv", "expected_unicode": "রুপা", "category": "ru"},
+    {"id": "kkho_20", "raw": "wkÿv", "expected_unicode": "শিক্ষা", "category": "kkho"},
+    {"id": "kkho_21", "raw": "ÿgZv", "expected_unicode": "ক্ষমতা", "category": "kkho"},
+    {"id": "conj_22", "raw": "wek¦we`¨vjq", "expected_unicode": "বিশ্ববিদ্যাল\u09df", "category": "conjunct"},
+    {"id": "conj_23", "raw": "cÖavbgš¿x", "expected_unicode": "প্রধানমন্ত্রী", "category": "conjunct"},
+    {"id": "conj_24", "raw": "K…wlweÁvb", "expected_unicode": "কৃষিবিজ্ঞান", "category": "conjunct"}
+  ]
+}
